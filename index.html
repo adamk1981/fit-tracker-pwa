@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FitTrack PWA</title>
+  <meta name="theme-color" content="#22c55e"/>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>FitTrack</h1>
+    <button id="installBtn" class="ghost" hidden>Install</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="plan">Plan</button>
+    <button class="tab" data-tab="log">Log</button>
+    <button class="tab" data-tab="history">History</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </nav>
+
+  <main>
+    <section id="plan" class="panel active">
+      <div class="card">
+        <h2>Your Weekly Plan</h2>
+        <p class="muted">Designed to protect your shoulder while cutting weight.</p>
+        <div id="planContainer"></div>
+        <div class="row">
+          <button id="regenPlan">Regenerate Plan</button>
+          <button id="exportPlan" class="ghost">Export JSON</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="log" class="panel">
+      <div class="card">
+        <h2>Log Workout</h2>
+        <form id="logForm">
+          <label>Session Date
+            <input type="date" id="logDate" required />
+          </label>
+          <label>Exercise
+            <select id="logExercise"></select>
+          </label>
+          <div class="grid">
+            <label>Sets<input type="number" id="logSets" min="1" value="3" required /></label>
+            <label>Reps<input type="number" id="logReps" min="1" value="10" required /></label>
+            <label>Weight (lb)<input type="number" id="logWeight" min="0" value="0" /></label>
+          </div>
+          <label>RPE (1-10)
+            <input type="number" id="logRPE" min="1" max="10" value="7" />
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" id="logPain" /> Shoulder discomfort?
+          </label>
+          <label>Notes
+            <textarea id="logNotes" rows="3" placeholder="How'd it go?"></textarea>
+          </label>
+          <button type="submit">Save Log</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="history" class="panel">
+      <div class="card">
+        <h2>History</h2>
+        <div id="historyList"></div>
+        <div class="row">
+          <button id="exportLogs" class="ghost">Export CSV</button>
+          <button id="clearLogs" class="danger">Clear All Logs</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings" class="panel">
+      <div class="card">
+        <h2>Settings</h2>
+        <label>Bodyweight (lb)
+          <input type="number" id="bw" min="50" max="600" value="240" />
+        </label>
+        <label>Goal Weight (lb)
+          <input type="number" id="gw" min="50" max="600" value="190" />
+        </label>
+        <label>Bike FTP Estimate (W)
+          <input type="number" id="ftp" min="50" max="500" value="200" />
+        </label>
+        <p class="muted">Tip: Your bike shows power 1–100. If unsure, start with FTP ~200W and adjust.</p>
+        <button id="saveSettings">Save</button>
+      </div>
+      <div class="card">
+        <h3>About Shoulder-Safe Mode</h3>
+        <p>Exercises are filtered to avoid aggravating a partial rotator cuff tear—no deep overhead work or heavy internal rotation. You can toggle individual moves in the plan.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <button id="addToHomeIOS" class="ghost" hidden>How to install on iPhone</button>
+  </footer>
+
+  <dialog id="iosDialog">
+    <h3>Install on iPhone</h3>
+    <p>Tap the <strong>Share</strong> icon in Safari → <strong>Add to Home Screen</strong>.</p>
+    <button id="closeIOS">Close</button>
+  </dialog>
+
+</body>
+</html>
